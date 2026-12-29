@@ -1,0 +1,39 @@
+<div class="container py-2" style="max-width: 640px;">
+  <h2 class="mb-3">Edit Trip ({{ tripCode }})</h2>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+  <form (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label class="form-label">Code</label>
+      <input class="form-control" name="code" [(ngModel)]="trip.code" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input class="form-control" name="name" [(ngModel)]="trip.name" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Length</label>
+      <input class="form-control" name="length" [(ngModel)]="trip.length" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Start Date</label>
+      <input type="date" class="form-control" name="start" [(ngModel)]="trip.start" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Resort</label>
+      <input class="form-control" name="resort" [(ngModel)]="trip.resort" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Per Person</label>
+      <input class="form-control" name="perPerson" [(ngModel)]="trip.perPerson" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Image Filename</label>
+      <input class="form-control" name="image" [(ngModel)]="trip.image" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" rows="3" name="description" [(ngModel)]="trip.description" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Trip</button>
+  </form>
+</div>

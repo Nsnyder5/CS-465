@@ -1,0 +1,8 @@
+<div class="container py-2">
+  <div *ngIf="message" class="alert alert-info">{{ message }}</div>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let trip of trips">
+      <app-trip-card [trip]="trip" (deleteTrip)="onDeleteTrip($event)"></app-trip-card>
+    </div>
+  </div>
+</div>
