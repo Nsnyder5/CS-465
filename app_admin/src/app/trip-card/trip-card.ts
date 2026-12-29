@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Trip } from '../models/trip';
+import { Authentication } from '../services/authentication';
 
 @Component({
   selector: 'app-trip-card',
@@ -13,6 +14,8 @@ import { Trip } from '../models/trip';
 export class TripCard {
   @Input() trip!: Trip;
   @Output() deleteTrip = new EventEmitter<string>();
+
+  constructor(public auth: Authentication) {}
 
   onDelete(code: string): void {
     this.deleteTrip.emit(code);

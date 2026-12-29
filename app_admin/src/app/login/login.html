@@ -1,0 +1,15 @@
+<div class="container py-2" style="max-width: 460px;">
+  <h2 class="mb-3">Admin Login</h2>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+  <form (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" name="email" [(ngModel)]="email" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" name="password" [(ngModel)]="password" required />
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Log In</button>
+  </form>
+</div>

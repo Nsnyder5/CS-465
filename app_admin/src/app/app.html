@@ -3,7 +3,11 @@
     <h1 class="m-0">{{ title }}</h1>
     <div class="d-flex gap-2">
       <a routerLink="/" class="btn btn-outline-secondary">Trip Cards</a>
-      <a routerLink="/add-trip" class="btn btn-primary">Add Trip</a>
+      <a *ngIf="auth.isLoggedIn()" routerLink="/add-trip" class="btn btn-primary">Add Trip</a>
+      <a *ngIf="!auth.isLoggedIn()" routerLink="/login" class="btn btn-success">Log In</a>
+      <button *ngIf="auth.isLoggedIn()" type="button" class="btn btn-outline-danger" (click)="logout()">
+        Log Out
+      </button>
     </div>
   </div>
   <router-outlet />
