@@ -16,7 +16,7 @@
       <strong>Per Person:</strong> {{ trip.perPerson }}
     </p>
     <div class="card-text mb-3" [innerHTML]="trip.description"></div>
-    <div class="mt-auto d-flex gap-2">
+    <div *ngIf="auth.isLoggedIn()" class="mt-auto d-flex gap-2">
       <a [routerLink]="['/edit-trip', trip.code]" class="btn btn-sm btn-outline-primary">
         Edit
       </a>
